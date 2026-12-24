@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qora · Local vault</title>
+<style>
+*{box-sizing:border-box}body{background:#101518;color:#edf5f2;font:16px system-ui;margin:auto;padding:5vh 5%;max-width:990px}
+header,article,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,article{border-bottom:1px solid #344044;padding:18px 0}
+strong{font-size:26px;letter-spacing:-1px}strong:before{content:'◈';color:#98efc1;margin-right:10px}
+small,p{color:#abbdbe}form{background:#192225;border:1px solid #354448;border-radius:20px;padding:28px;max-width:450px;margin:8vh auto}
+h1{letter-spacing:-1px}input,button{font:inherit;padding:12px 15px;border-radius:10px;border:1px solid #37464b;background:#202d31;color:inherit}
+input{width:100%;margin:7px 0 18px;background:#101518}button{cursor:pointer}button:hover{border-color:#98efc1}
+.primary{background:#98efc1;color:#10261d;font-weight:600}article div,.grow{flex:1;overflow-wrap:anywhere;min-width:120px}
+#msg{color:#ffbc9d}dialog{background:transparent;color:inherit;border:none;width:min(100%,480px)}dialog::backdrop{background:#080d10dc}
+</style>
+<header><strong>Qora</strong><small class="grow">LOCAL VAULT</small><button hidden id="lock">Lock vault</button></header>
+<p id="msg" role="alert"></p>
+<form hidden id="gate" autocomplete="off"><h1 id="heading"></h1><p id="hint"></p>
+<label>Master password<input id="pass" type="password" required minlength="12"></label>
+<label id="repeat">Confirm password<input id="confirmPass" type="password"></label>
+<button class="primary" id="enter"></button></form>
+<main hidden><div class="row"><h1 class="grow">Logins</h1><button class="primary" id="add">+ Add login</button></div>
+<input id="search" type="search" placeholder="Search accounts" aria-label="Search accounts"><section></section>
+<p>Locks five minutes after unlocking or saving.</p></main>
+<dialog><form id="edit" autocomplete="off"><h2>Login details</h2>
+<label>Website or app<input required id="site"></label><label>Username<input id="user"></label>
+<label>Password<input required type="password" id="password"></label>
+<div class="row"><button type="button" id="generate">Generate</button><button type="button" id="show">Show</button></div>
+<p id="error" role="alert"></p><div class="row"><button class="primary">Save</button><button type="button" id="cancel">Cancel</button><button type="button" id="remove">Delete</button></div></form></dialog>
+<script src="/app.js"></script></html>
